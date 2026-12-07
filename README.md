@@ -3,7 +3,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/Kaido1/seis-picker-demo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-70%20passed-brightgreen)](tests/)
+[![CI](https://github.com/Eidos110/seis_picker_b3/actions/workflows/ci.yml/badge.svg)](https://github.com/Eidos110/seis_picker_b3/actions/workflows/ci.yml)
 
 **CPU-only seismic phase picker for Indonesian earthquakes.** It detects P and S
 arrivals in 30 s, 3-component, 100 Hz windows, built end-to-end: FDSN data →
