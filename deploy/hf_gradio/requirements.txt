@@ -1,0 +1,5 @@
+spaces>=0.51.3
+onnxruntime>=1.18
+numpy>=1.24
+matplotlib>=3.8
+huggingface_hub>=0.30

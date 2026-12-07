@@ -1,0 +1,324 @@
+{
+  "generated_at": "2026-12-04T06:14:05.191856+00:00",
+  "python": "3.12.10",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "project_root": "D:\\code\\seis-picker-v3-porto",
+  "thresholds": {
+    "disk_budget_gb": 1.9,
+    "disk_headroom_gb": 0.5,
+    "ram_min_total_gb": 8.0,
+    "ram_min_available_gb": 2.0
+  },
+  "disk": {
+    "drive": "D:",
+    "free_gb": 9.472,
+    "total_gb": 368.978,
+    "required_free_gb": 2.4,
+    "project_footprint_gb": 0.424,
+    "budget_gb": 1.9
+  },
+  "ram": {
+    "total_gb": 11.9,
+    "available_gb": 5.26,
+    "required_total_gb": 8.0
+  },
+  "libraries": {
+    "obspy": "1.5.2",
+    "seisbench": "0.13.0",
+    "h5py": "3.16.0",
+    "fsspec": "2026.2.0",
+    "onnxruntime": "1.29.0",
+    "torch": "2.11.0+cpu",
+    "pytest": "9.0.2",
+    "fastapi": "0.109.0",
+    "uvicorn": "0.27.0",
+    "streamlit": "1.56.0",
+    "torch_threads": "2"
+  },
+  "fdsn": {
+    "iris_station": {
+      "url": "https://service.iris.edu/fdsnws/station/1/query?net=IU&sta=ANMO&level=station&format=text",
+      "ok": true,
+      "status": 200,
+      "seconds": 2.43,
+      "bytes": 401,
+      "error": null
+    },
+    "iris_dataselect": {
+      "url": "https://service.iris.edu/fdsnws/dataselect/1/version",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.527,
+      "bytes": 6,
+      "error": null
+    },
+    "geofon_station": {
+      "url": "https://geofon.gfz-potsdam.de/fdsnws/station/1/query?net=GE&sta=KWP&level=station&format=text",
+      "ok": true,
+      "status": 200,
+      "seconds": 23.505,
+      "bytes": 184,
+      "error": null
+    },
+    "geofon_dataselect": {
+      "url": "https://geofon.gfz-potsdam.de/fdsnws/dataselect/1/version",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.914,
+      "bytes": 5,
+      "error": null
+    },
+    "usgs_event": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=text&limit=1&orderby=time&minmagnitude=6",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.085,
+      "bytes": 253,
+      "error": null
+    }
+  },
+  "desy": {
+    "phasenet": {
+      "url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/phasenet/original.pt.v2",
+      "ok": true,
+      "status": 200,
+      "seconds": 1.539,
+      "bytes": 1112276,
+      "expected_bytes": 1112276,
+      "error": null
+    },
+    "eqtransformer": {
+      "url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/eqtransformer/original.pt.v3",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.768,
+      "bytes": 1597711,
+      "expected_bytes": 1597711,
+      "error": null
+    },
+    "gpd": {
+      "url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/gpd/original.pt",
+      "ok": true,
+      "status": 200,
+      "seconds": 0.878,
+      "bytes": 6984443,
+      "expected_bytes": 6984443,
+      "error": null
+    },
+    "backup_mirror": {
+      "url": "https://seisbench.gfz.de/mirror/",
+      "ok": true,
+      "status": 200
+    }
+  },
+  "weights": {
+    "generated_at": "2026-12-04T06:15:04.031736+00:00",
+    "seisbench_version": "0.13.0",
+    "seisbench_cache_root": "cache/seisbench",
+    "remote_root": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/",
+    "models": {
+      "phasenet": {
+        "key": "phasenet",
+        "class": "PhaseNet",
+        "role": "B1 zero-shot baseline + QC consensus member",
+        "weight_name": "original",
+        "weights_version": "2",
+        "local_pt": "cache/seisbench/models/v3/phasenet/original.pt.v2",
+        "local_json": "cache/seisbench/models/v3/phasenet/original.json.v2",
+        "size_bytes": 1112276,
+        "expected_bytes": 1112276,
+        "sha256": "184dd85b896eebf8d5967ee15a722a477fa2e4ce479a3b113ecbcb8a6419113f",
+        "remote_url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/phasenet/original.pt.v2",
+        "license": "MIT",
+        "upstream_source": "https://github.com/AI4EPS/PhaseNet/tree/master/model/190703-214543",
+        "docstring": "Original PhaseNet model from Zhu et al. (2018). Originally published under MIT License. Original available at https://github.com/AI4EPS/PhaseNet/tree/master/model/190703-214543 . \n\nConverted to SeisBench by Jannes Münchmeyer (munchmej@univ-grenoble-alpes.fr) with help from Sacha Lapins, Yiyuan Zhong, and Jun Zhu",
+        "loaded": true,
+        "load_seconds": 0.07,
+        "error": null
+      },
+      "eqtransformer": {
+        "key": "eqtransformer",
+        "class": "EQTransformer",
+        "role": "B2 zero-shot baseline + QC consensus member",
+        "weight_name": "original",
+        "weights_version": "3",
+        "local_pt": "cache/seisbench/models/v3/eqtransformer/original.pt.v3",
+        "local_json": "cache/seisbench/models/v3/eqtransformer/original.json.v3",
+        "size_bytes": 1597711,
+        "expected_bytes": 1597711,
+        "sha256": "c363c59dfb4562ba3b1356fb03dc9c776bbcfe3384b5db22e5ee3689de0a4df9",
+        "remote_url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/eqtransformer/original.pt.v3",
+        "license": "MIT",
+        "upstream_source": "https://github.com/smousavi05/EQTransformer/blob/01bf112a00c1a3bbb43adb2c7dba3e21b5fbcdb9/ModelsAndSampleData/EqT_model_conservative.h5",
+        "docstring": "Original (conservative) EQTransformer model from Mousavi et al. (2020). Originally published under MIT License. Original available at https://github.com/smousavi05/EQTransformer/blob/01bf112a00c1a3bbb43adb2c7dba3e21b5fbcdb9/ModelsAndSampleData/EqT_model_conservative.h5 . \n\nConverted to SeisBench by Jannes Münchmeyer (munchmej@gfz-potsdam.de) and Calum Chamberlain (calum.chamberlain@vuw.ac.nz).",
+        "loaded": true,
+        "load_seconds": 0.159,
+        "error": null
+      },
+      "gpd": {
+        "key": "gpd",
+        "class": "GPD",
+        "role": "QC consensus member (Ross et al. 2018)",
+        "weight_name": "original",
+        "weights_version": "1",
+        "local_pt": "cache/seisbench/models/v3/gpd/original.pt.v1",
+        "local_json": "cache/seisbench/models/v3/gpd/original.json.v1",
+        "size_bytes": 6984443,
+        "expected_bytes": 6984443,
+        "sha256": "4bb54c3728095e6dc4f7f16f4483c7f6dcb47a794bb5f110725680c16591d46c",
+        "remote_url": "https://hifis-storage.desy.de/Helmholtz/HelmholtzAI/SeisBench/models/v3/gpd/original.pt",
+        "license": "MIT",
+        "upstream_source": "https://github.com/interseismic/generalized-phase-detection/blob/ea81ef17d204797de6a99d277fd2b9407fc77df7/model_pol_best.hdf5",
+        "docstring": "Original GPD model from Ross et al. (2018). Originally published under MIT License. Original available at https://github.com/interseismic/generalized-phase-detection/blob/ea81ef17d204797de6a99d277fd2b9407fc77df7/model_pol_best.hdf5 . \n\nConverted to SeisBench by Jannes Münchmeyer (munchmej@gfz-potsdam.de)",
+        "loaded": true,
+        "load_seconds": 0.06,
+        "error": null
+      }
+    },
+    "total_bytes": 9694430
+  },
+  "gates": [
+    {
+      "name": "disk_free_space",
+      "ok": true,
+      "detail": "9.47 GB free of 368.98 GB on D: (need >= 2.40 GB)"
+    },
+    {
+      "name": "disk_project_budget",
+      "ok": true,
+      "detail": "current project footprint 0.424 GB (434 MiB, budget <= 1.9 GB)"
+    },
+    {
+      "name": "ram_total",
+      "ok": true,
+      "detail": "11.9 GB total (need >= 8.0 GB)"
+    },
+    {
+      "name": "ram_available",
+      "ok": true,
+      "detail": "5.3 GB available now (need >= 2.0 GB)"
+    },
+    {
+      "name": "lib_obspy",
+      "ok": true,
+      "detail": "1.5.2 (need >= 1.4)"
+    },
+    {
+      "name": "lib_seisbench",
+      "ok": true,
+      "detail": "0.13.0 (need >= 0.10)"
+    },
+    {
+      "name": "lib_h5py",
+      "ok": true,
+      "detail": "3.16.0 (need >= 3.8)"
+    },
+    {
+      "name": "lib_fsspec",
+      "ok": true,
+      "detail": "2026.2.0 (need >= 2023.1)"
+    },
+    {
+      "name": "lib_onnxruntime",
+      "ok": true,
+      "detail": "1.29.0 (need >= 1.16)"
+    },
+    {
+      "name": "lib_torch",
+      "ok": true,
+      "detail": "2.11.0+cpu (need >= 2.0)"
+    },
+    {
+      "name": "lib_pytest",
+      "ok": true,
+      "detail": "9.0.2 (need >= 7.0)"
+    },
+    {
+      "name": "lib_fastapi",
+      "ok": true,
+      "detail": "0.109.0 (need >= 0.100)"
+    },
+    {
+      "name": "lib_uvicorn",
+      "ok": true,
+      "detail": "0.27.0 (need >= 0.20)"
+    },
+    {
+      "name": "lib_streamlit",
+      "ok": true,
+      "detail": "1.56.0 (need >= 1.25)"
+    },
+    {
+      "name": "torch_cpu_only",
+      "ok": true,
+      "detail": "torch 2.11.0+cpu, CUDA build=None, threads=2"
+    },
+    {
+      "name": "fdsn_iris_station",
+      "ok": true,
+      "detail": "HTTP 200 in 2430 ms (401 bytes)"
+    },
+    {
+      "name": "fdsn_iris_dataselect",
+      "ok": true,
+      "detail": "HTTP 200 in 1527 ms (6 bytes)"
+    },
+    {
+      "name": "fdsn_geofon_station",
+      "ok": true,
+      "detail": "HTTP 200 in 23505 ms (184 bytes)"
+    },
+    {
+      "name": "fdsn_geofon_dataselect",
+      "ok": true,
+      "detail": "HTTP 200 in 914 ms (5 bytes)"
+    },
+    {
+      "name": "fdsn_usgs_event",
+      "ok": true,
+      "detail": "HTTP 200 in 1085 ms (253 bytes)"
+    },
+    {
+      "name": "desy_phasenet",
+      "ok": true,
+      "detail": "HTTP 200 in 1539 ms, 1112276 bytes"
+    },
+    {
+      "name": "desy_eqtransformer",
+      "ok": true,
+      "detail": "HTTP 200 in 768 ms, 1597711 bytes"
+    },
+    {
+      "name": "desy_gpd",
+      "ok": true,
+      "detail": "HTTP 200 in 878 ms, 6984443 bytes"
+    },
+    {
+      "name": "weights_phasenet",
+      "ok": true,
+      "detail": "original.pt.v2 1112276 bytes, loaded in 0.1s, sha256 184dd85b896e..."
+    },
+    {
+      "name": "weights_eqtransformer",
+      "ok": true,
+      "detail": "original.pt.v3 1597711 bytes, loaded in 0.2s, sha256 c363c59dfb45..."
+    },
+    {
+      "name": "weights_gpd",
+      "ok": true,
+      "detail": "original.pt.v1 6984443 bytes, loaded in 0.1s, sha256 4bb54c372809..."
+    },
+    {
+      "name": "weights_total_size",
+      "ok": true,
+      "detail": "9694430 bytes (9.25 MiB) across 3 models"
+    }
+  ],
+  "summary": {
+    "passed": 27,
+    "failed": 0,
+    "total": 27,
+    "all_passed": true,
+    "elapsed_seconds": 58.851
+  }
+}

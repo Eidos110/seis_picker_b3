@@ -1,0 +1,18 @@
+# M2 baseline configuration.
+seed: 42
+
+b0_sta_lta:
+  bandpass_hz: [1.0, 20.0]
+  filter_order: 4
+  sta_seconds: 1.0
+  lta_seconds: 10.0
+  p_threshold: 8.0
+  detect_s: false
+  # STA/LTA triggers are late/early depending on the LTA mode; fixed pre-event
+  # LTA with a small positive onset correction tested best on gold.
+  pick_latency_s: 0.3
+
+metrics:
+  tolerances_s: [0.1, 0.2]
+  mae_tolerance_s: 0.2
+  phases: [P, S]

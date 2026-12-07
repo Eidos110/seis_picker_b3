@@ -1,0 +1,86 @@
+# M3 — fine-tune PhaseNet (B3) on the weak-label train bucket (PRD §6 M3).
+#
+# Labels are the automatic-QC model picks stored with each train window. They
+# are *weak* labels, never gold: no cross-model agreement gate was applied to
+# train windows. Catalog (USGS origin + TauP) labels are disabled because the
+# M1 report measured a multi-second 1-D bias (only ~31 % of gold windows have
+# a catalog P within 0.5 s of the model consensus); `allow_catalog` can be
+# flipped for a second experiment.
+seed: 42
+model: phasenet
+pretrained: original
+device: cpu
+sampling_rate_hz: 100
+# Stored windows are ZNE; SeisBench PhaseNet expects ENZ after its on-stream
+# trace sorting. Training must use the same order as inference (M3 bug fix).
+component_order: ZNE
+model_component_order: ENZ
+torch_threads: 2
+
+batch_size: 16
+epochs: 8
+# Gentle fine-tuning: 1e-4 eroded the pretrained pick confidence on 2.3k
+# windows; 3e-5 with frozen BN kept the peaks and improved matched timing.
+learning_rate: 0.00003
+weight_decay: 0.0
+grad_clip: 1.0
+# Preserve the pretrained BatchNorm statistics: 2.3k windows at batch 16 are
+# too few for stable BN updates and caused a pick-confidence collapse in smoke.
+freeze_batchnorm: true
+
+# Gaussian-target CE with a peak weight (still 3-class CE). A 30 s window has
+# ~2 % phase-target samples; unweighted CE let the noise class dominate and
+# pushed pick confidence below the 0.3 threshold. The weight is 1 + w*(P+S).
+loss:
+  peak_weight: 20.0
+
+# PRD §6 M3: at most two experiments. The trainer refuses to create a third
+# `results/M3/exp*` directory and asks the user before experiment 2.
+max_experiments: 2
+
+split:
+  by: event
+  val_fraction: 0.15
+  seed: 42
+  # B3 is scored only on gold_PhaseNet (LOMO: built from EQTransformer + GPD).
+  # Removing those events from training makes the headline score event-disjoint.
+  exclude_gold_events: true
+  eval_gold_sets: [gold_PhaseNet]
+
+labels:
+  models: [phasenet, eqtransformer, gpd]
+  min_confidence: 0.05     # same floor as the M1 QC consensus
+  agreement_s: 0.15        # same cross-model tolerance as QC
+  allow_catalog: false     # multi-second TauP bias; see header
+  phases:
+    P:
+      allow_catalog: false
+    S:
+      allow_catalog: false
+  # Gaussian sigma per label source. Single-model picks are less trusted than
+  # a 2-of-3 agreement; catalog labels (if enabled) are much wider. 0.25 for
+  # single picks broadened the target and cost too much peak confidence.
+  sigma_s:
+    consensus: 0.10
+    single: 0.15
+    catalog: 0.60
+
+augment:
+  jitter_s: 0.2            # timing jitter
+  position_jitter_s: 1.5   # breaks the fixed P-at-5-s centring shortcut
+  noise_snr_db: [10.0, 30.0]
+  channel_gain: [0.8, 1.25]
+
+eval:
+  tolerances_s: [0.1, 0.2]
+  mae_tolerance_s: 0.2
+  pick_threshold: 0.3      # PhaseNet classify default
+
+early_stopping:
+  # The headline metric (PRD §10 M1) is P F1@0.2. Note the circularity: val
+  # weak labels are 2-of-3 model picks that often include PhaseNet, so val P F1
+  # is a much easier target than the LOMO gold (EQT+GPD only). It is a model-
+  # selection signal, not a B3 performance estimate.
+  metric: val_p_f1_0.2
+  patience: 2
+  min_delta: 0.001

@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-02T10:37:15.858924+00:00",
+  "model": "PhaseNet original",
+  "weights_version": "2",
+  "parameters": 268443,
+  "load_seconds": 0.084,
+  "device": "cpu",
+  "torch": "2.11.0+cpu",
+  "torch_threads": 2,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+  "input_shape": [
+    3,
+    3001
+  ],
+  "sampling_rate_hz": 100,
+  "output_shapes": [
+    [
+      1,
+      3,
+      3001
+    ]
+  ],
+  "inference": {
+    "batch_1": {
+      "batch_size": 1,
+      "iterations": 10,
+      "seconds_total": 0.095,
+      "seconds_per_batch_mean": 0.0095,
+      "seconds_per_batch_p95": 0.012,
+      "windows_per_second": 104.749,
+      "ms_per_window": 9.55
+    },
+    "batch_8": {
+      "batch_size": 8,
+      "iterations": 10,
+      "seconds_total": 0.299,
+      "seconds_per_batch_mean": 0.0299,
+      "seconds_per_batch_p95": 0.0445,
+      "windows_per_second": 267.438,
+      "ms_per_window": 3.74
+    },
+    "batch_16": {
+      "batch_size": 16,
+      "iterations": 10,
+      "seconds_total": 0.383,
+      "seconds_per_batch_mean": 0.0383,
+      "seconds_per_batch_p95": 0.0487,
+      "windows_per_second": 417.381,
+      "ms_per_window": 2.4
+    }
+  },
+  "train_step": {
+    "batch_8": {
+      "batch_size": 8,
+      "iterations": 5,
+      "seconds_total": 0.387,
+      "seconds_per_batch_mean": 0.0773,
+      "seconds_per_batch_p95": 0.0838,
+      "windows_per_second": 103.487,
+      "ms_per_window": 9.66
+    },
+    "batch_16": {
+      "batch_size": 16,
+      "iterations": 5,
+      "seconds_total": 0.638,
+      "seconds_per_batch_mean": 0.1277,
+      "seconds_per_batch_p95": 0.1374,
+      "windows_per_second": 125.31,
+      "ms_per_window": 7.98
+    }
+  },
+  "single_window_latency": {
+    "runs": 30,
+    "mean_ms": 7.15,
+    "p50_ms": 6.78,
+    "p95_ms": 10.67,
+    "max_ms": 10.99
+  },
+  "epoch_estimate": {
+    "windows_per_epoch": 8000,
+    "by_batch_size": {
+      "batch_8": {
+        "windows": 8000,
+        "minutes_per_epoch": 1.29
+      },
+      "batch_16": {
+        "windows": 8000,
+        "minutes_per_epoch": 1.06
+      }
+    },
+    "best_batch_size": 16,
+    "minutes_per_epoch": 1.06,
+    "prd_estimate_minutes": 50.0,
+    "ratio_vs_prd": 0.021
+  },
+  "notes": "Pure compute benchmark (no data loading/augmentation). Batch size for the epoch estimate: 16. PRD assumption: 2.7 windows/s ~= 50 min/epoch for 8,000 windows."
+}

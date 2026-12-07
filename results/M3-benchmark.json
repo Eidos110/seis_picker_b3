@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-04T18:39:30",
+  "mode": "measure",
+  "environment": {
+    "torch": "2.11.0+cpu",
+    "torch_threads": 2,
+    "numpy": "2.5.5",
+    "python": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel"
+  },
+  "windows": {
+    "train": 2281,
+    "val": 438
+  },
+  "batch_size": 16,
+  "measured_batches": {
+    "train": 30,
+    "val": 28,
+    "train_seconds_mean": 0.2615,
+    "train_seconds_p95": 0.3325,
+    "val_seconds_mean": 0.1013,
+    "windows_per_second": 61.19
+  },
+  "projection": {
+    "train_batches_per_epoch": 143,
+    "val_batches_per_epoch": 28,
+    "minutes_per_epoch": 0.7,
+    "epochs": 8,
+    "total_minutes": 5.6,
+    "total_minutes_5_epochs": 3.5,
+    "total_minutes_8_epochs": 5.6,
+    "note": "includes data loading, augmentation, forward, backward, validation; 5% overhead for checkpoints/CSV"
+  },
+  "measured_loss_first_batches": 0.5863,
+  "measured_windows_first_batches": 480,
+  "measure_seconds": 7.85
+}

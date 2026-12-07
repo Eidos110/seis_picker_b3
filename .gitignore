@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data & local caches (regenerable; see docs/WEIGHTS.md for provenance)
+data/
+cache/
+tools/
+# B3 checkpoints and the exported private ONNX are training results; keep them
+# out of the public repo. The HF Space downloads the ONNX from a private repo.
+checkpoints/
+artifacts/
+# Old invalid runs and the invalidated reports stay local (not published).
+results/M3/exp1/
+results/M3/exp2/
+results/M3/*/split.json
+results/M3/exp1-fix/metadata.json
+# Obsolete metrics from the invalid ZNE runs (valid: M3-metrics-fix.json).
+results/M3-metrics.json
+results/M3-metrics-exp2.json
+# Obsolete curves from the invalid runs (valid: M3-curves.csv + M3/exp1-fix/curves.csv).
+results/M3-curves-exp1.csv
+results/M3-curves-exp2.csv
+results/M3-results-invalidated.md
+results/M3-metrics-invalidated.json
+results/M3-metrics-exp2-invalidated.json
+results/M3-curves-exp1-invalidated.csv
+results/M3-curves-exp2-invalidated.csv
+results/M4-metrics-invalidated.json
+results/eval-invalidated.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

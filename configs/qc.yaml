@@ -1,0 +1,49 @@
+# Automatic QC (PRD §4) — every threshold lives here, not in code.
+physics_gates:
+  sampling_rate_hz: 100
+  sampling_rate_tolerance_hz: 0.01
+  window_samples: 3001
+  min_duration_s: 30
+  min_snr_db: 3.0
+  noise_window_s: 5.0
+  signal_window_s: 5.0
+  max_gap_samples: 0
+  max_clipped_fraction: 0.001   # 0.1 % of samples at the window maximum
+  max_nan_fraction: 0.0
+  snr_component: Z
+  min_amplitude_counts: 1.0
+
+consensus:
+  models: [phasenet, eqtransformer, gpd]
+  min_models_agree: 2
+  cross_model_tolerance_s: 0.15   # PRD §4: models must agree with each other
+  catalog_tolerance_s: 0.15       # PRD §4 strict catalog gate -> gold_strict
+  # USGS publishes no analyst picks for YS/ZB and 1-D TauP arrivals are biased
+  # by seconds in this region. This wider tolerance is the catalog-association
+  # gate used for the headline gold bucket; gold_strict is reported separately.
+  catalog_association_tolerance_s: 3.0
+  require_same_pair_both_phases: true
+  min_pick_confidence: 0.05
+  require_p_and_s: true
+  # GPD classifies 400-sample (4 s) windows; stride 10 (0.1 s) costs ~1.4-3 s
+  # per 60 s window on this CPU. Stride 50 keeps strong picks (tested) and
+  # makes the 3-model pass feasible; GPD remains the coarse third vote.
+  gpd_stride: 50
+
+lomo:
+  enabled: true
+  # gold for PhaseNet   <- EQTransformer + GPD
+  # gold for EQTransformer <- PhaseNet + GPD
+  # gold for GPD        <- PhaseNet + EQTransformer
+
+coverage:
+  # Full 3-model adjudication runs only where S fits in the stored 30 s window
+  # (distance <= selection.gold_max_distance_deg) and on a deterministic
+  # 40 % sample. Far windows are weak-label train (M3 explicitly allows this).
+  sample_fraction: 0.40
+  method: counter_stride
+
+buckets:
+  gold: gold
+  train: train
+  ambiguous: ambiguous

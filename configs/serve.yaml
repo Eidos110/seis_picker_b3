@@ -1,0 +1,16 @@
+# Serving (M5). The ONNX artifact is private (training result); it is not
+# committed. Local: put it at artifacts/phasenet_b3.onnx. HF Space: download it
+# from a private model repo with the HF_TOKEN Space secret.
+host: 127.0.0.1
+port: 8000
+onnx_path: artifacts/phasenet_b3.onnx
+max_window_samples: 3001
+sampling_rate_hz: 100
+p95_target_ms: 1000
+pick_threshold: 0.30
+# PhaseNet.classify blinds 250 samples at each window edge. The exported model
+# returns 3001 samples, so the picker applies the same blinding for parity.
+edge_blind_samples: 250
+# Input contract: 3 x 3001 float32, 100 Hz, stored ZNE order. The ONNX wrapper
+# reorders ZNE -> ENZ internally (PhaseNet's pretrained convention).
+component_order: ZNE

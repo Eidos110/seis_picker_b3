@@ -1,0 +1,79 @@
+# M1 data acquisition — Indonesia, FDSN (YS required, ZB bonus).
+seed: 42
+
+region:
+  minlatitude: -11.0
+  maxlatitude: 6.0
+  minlongitude: 94.0
+  maxlongitude: 141.0
+
+networks:
+  YS:
+    required: true
+    period: ["2014-10-01T00:00:00", "2016-12-31T23:59:59"]
+    # YS ships only BH at 50 Hz in this region/time range.
+    prefixes: [BH]
+  ZB:
+    required: false
+    period: ["2007-11-30T00:00:00", "2009-03-11T23:59:59"]
+    # ZB has HH at 100 Hz (preferred) and BH at 50 Hz.
+    prefixes: [HH, BH]
+  GE:
+    required: false
+    period: ["2010-01-01T00:00:00", "2026-01-01T00:00:00"]
+    # GEOFON Indonesia: HH 100 Hz, BH 20 Hz.
+    prefixes: [HH, BH]
+
+component_suffixes:
+  Z: Z
+  N: N
+  E: E
+
+sampling_rate_hz: 100
+window_samples: 3001
+dtype: int16
+
+selection:
+  min_magnitude: 4.0
+  max_depth_km: 200.0
+  max_distance_deg: 3.0        # train pool: P always inside the 30 s window
+  gold_max_distance_deg: 1.8   # gold: S also inside the 30 s window
+  max_s_p_seconds: 45.0        # 60 s QC window can still contain S
+  min_stations_per_event: 2
+  max_events: 0                 # 0 = no limit
+
+download:
+  pre_origin_s: 20.0
+  post_origin_s: 130.0
+  retries: 3
+  timeout_s: 180
+  # 60 s QC window: predicted P - 10 s .. + 50 s
+  qc_window_pre_p_s: 10.0
+  qc_window_samples: 6001
+  # stored 30 s window is centred on the consensus/weak P pick
+  store_pre_p_s: 5.0
+  store_pre_p_s_weak: 10.0
+  # Also store an S-centred 30 s weak-label window from the same 60 s record.
+  # It is a distinct window/label but correlated with the P window; report it
+  # as such (never used for gold/headline metrics).
+  secondary_s_window: true
+  secondary_pre_s: 5.0
+
+targets:
+  train_windows: 8000
+  gold_windows: 400
+  gold_lomo_windows: 400
+  ambiguous_max: 6000           # audit copies; counted, not a headline metric set
+
+disk:
+  data_budget_gb: 1.2
+  min_free_gb: 3.0
+  shards_dir: data/tmp/shards
+
+# PRD §7 allocation (must sum to 1.9 GB); checked by the M0 regression test.
+disk_budget_gb:
+  venv: 0.5
+  train: 0.8
+  eval: 0.1
+  checkpoints: 0.2
+  tmp: 0.3

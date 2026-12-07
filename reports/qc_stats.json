@@ -1,0 +1,1136 @@
+{
+  "generated_at": "2026-12-04T08:43:15.379833+00:00",
+  "events_processed": 680,
+  "events_failed": 0,
+  "events_no_data": 1,
+  "windows_attempted": 18623,
+  "physics_pass": 9020,
+  "physics_fail_reasons": {
+    "snr": 4606,
+    "components": 4036,
+    "coverage_qc": 4,
+    "clipping": 1,
+    "s_p_too_long": 956
+  },
+  "buckets": {
+    "train": 8429,
+    "gold": 591
+  },
+  "ambiguous": 3582,
+  "ambiguous_stored": 3582,
+  "gold_strict": 7,
+  "gold_lomo_ready": 591,
+  "qc_assessed": 4568,
+  "qc_unassessed": 4452,
+  "download_seconds": 4828.45,
+  "model_errors": {},
+  "model_missing": {
+    "phasenet_p": 4653,
+    "phasenet_s": 6852,
+    "eqtransformer_p": 6301,
+    "eqtransformer_s": 6549,
+    "gpd_p": 4634,
+    "gpd_s": 4715
+  },
+  "model_present": {
+    "phasenet_p": 4367,
+    "phasenet_s": 2168,
+    "eqtransformer_p": 2719,
+    "eqtransformer_s": 2471,
+    "gpd_p": 4386,
+    "gpd_s": 4305
+  },
+  "pair_models": {
+    "phasenet+gpd": 248,
+    "phasenet+eqtransformer": 384,
+    "phasenet+eqtransformer;eqtransformer+gpd": 30,
+    "phasenet+eqtransformer;phasenet+gpd;eqtransformer+gpd": 122,
+    "phasenet+eqtransformer;phasenet+gpd": 28,
+    "eqtransformer+gpd": 166,
+    "phasenet+gpd;eqtransformer+gpd": 8
+  },
+  "residual_summary": {
+    "phasenet_p": {
+      "n": 4367,
+      "p50": 0.0,
+      "p90": 2.54,
+      "p95": 3.516999999999998,
+      "min": -7.45,
+      "max": 47.49
+    },
+    "phasenet_s": {
+      "n": 2168,
+      "p50": 0.1189,
+      "p90": 5.151919999999999,
+      "p95": 6.502130000000002,
+      "min": -38.3533,
+      "max": 32.0626
+    },
+    "eqtransformer_p": {
+      "n": 2719,
+      "p50": -0.43,
+      "p90": 2.042000000000003,
+      "p95": 3.140999999999999,
+      "min": -10.47,
+      "max": 27.46
+    },
+    "eqtransformer_s": {
+      "n": 2471,
+      "p50": 0.2602,
+      "p90": 5.6615,
+      "p95": 7.4908,
+      "min": -42.2681,
+      "max": 25.1162
+    },
+    "gpd_p": {
+      "n": 4386,
+      "p50": -0.0,
+      "p90": 2.5,
+      "p95": 3.5,
+      "min": -8.0,
+      "max": 47.5
+    },
+    "gpd_s": {
+      "n": 4305,
+      "p50": -1.6153,
+      "p90": 4.72446,
+      "p95": 6.775639999999995,
+      "min": -43.2697,
+      "max": 41.9895
+    }
+  },
+  "cross_p_diff": {
+    "n": 4396,
+    "p50": 0.09999999999999998,
+    "p90": 0.48,
+    "p95": 0.8099999999999996,
+    "min": 0.0,
+    "max": 33.49
+  },
+  "cross_s_diff": {
+    "n": 3020,
+    "p50": 0.10999999999999999,
+    "p90": 9.321,
+    "p95": 16.410499999999946,
+    "min": 0.0,
+    "max": 45.260000000000005
+  },
+  "by_network": {
+    "YS": {
+      "attempted": 4583,
+      "physics_pass": 4583,
+      "gold": 232,
+      "ambiguous": 1709,
+      "physics_fail": 0
+    },
+    "ZB": {
+      "attempted": 4437,
+      "physics_pass": 4437,
+      "gold": 359,
+      "ambiguous": 1873,
+      "physics_fail": 0
+    }
+  },
+  "by_station": {
+    "BKOR": {
+      "attempted": 165,
+      "physics_pass": 165,
+      "gold": 17,
+      "ambiguous": 62,
+      "physics_fail": 0
+    },
+    "BULE": {
+      "attempted": 38,
+      "physics_pass": 38,
+      "gold": 1,
+      "ambiguous": 18,
+      "physics_fail": 0
+    },
+    "ENDE": {
+      "attempted": 203,
+      "physics_pass": 203,
+      "gold": 6,
+      "ambiguous": 47,
+      "physics_fail": 0
+    },
+    "KPAR": {
+      "attempted": 92,
+      "physics_pass": 92,
+      "gold": 8,
+      "ambiguous": 35,
+      "physics_fail": 0
+    },
+    "MELO": {
+      "attempted": 117,
+      "physics_pass": 117,
+      "gold": 9,
+      "ambiguous": 41,
+      "physics_fail": 0
+    },
+    "NAPU": {
+      "attempted": 98,
+      "physics_pass": 98,
+      "gold": 11,
+      "ambiguous": 33,
+      "physics_fail": 0
+    },
+    "RENG": {
+      "attempted": 121,
+      "physics_pass": 121,
+      "gold": 16,
+      "ambiguous": 27,
+      "physics_fail": 0
+    },
+    "SAVU": {
+      "attempted": 97,
+      "physics_pass": 97,
+      "gold": 0,
+      "ambiguous": 15,
+      "physics_fail": 0
+    },
+    "MALK": {
+      "attempted": 236,
+      "physics_pass": 236,
+      "gold": 15,
+      "ambiguous": 100,
+      "physics_fail": 0
+    },
+    "TL02": {
+      "attempted": 247,
+      "physics_pass": 247,
+      "gold": 9,
+      "ambiguous": 114,
+      "physics_fail": 0
+    },
+    "TL03": {
+      "attempted": 222,
+      "physics_pass": 222,
+      "gold": 19,
+      "ambiguous": 70,
+      "physics_fail": 0
+    },
+    "TL04": {
+      "attempted": 192,
+      "physics_pass": 192,
+      "gold": 17,
+      "ambiguous": 68,
+      "physics_fail": 0
+    },
+    "TL05": {
+      "attempted": 233,
+      "physics_pass": 233,
+      "gold": 1,
+      "ambiguous": 105,
+      "physics_fail": 0
+    },
+    "PAGL": {
+      "attempted": 129,
+      "physics_pass": 129,
+      "gold": 9,
+      "ambiguous": 31,
+      "physics_fail": 0
+    },
+    "SARA": {
+      "attempted": 170,
+      "physics_pass": 170,
+      "gold": 1,
+      "ambiguous": 43,
+      "physics_fail": 0
+    },
+    "LEGO": {
+      "attempted": 209,
+      "physics_pass": 209,
+      "gold": 7,
+      "ambiguous": 91,
+      "physics_fail": 0
+    },
+    "ONIX": {
+      "attempted": 173,
+      "physics_pass": 173,
+      "gold": 7,
+      "ambiguous": 58,
+      "physics_fail": 0
+    },
+    "ALRB": {
+      "attempted": 202,
+      "physics_pass": 202,
+      "gold": 16,
+      "ambiguous": 79,
+      "physics_fail": 0
+    },
+    "HADA": {
+      "attempted": 189,
+      "physics_pass": 189,
+      "gold": 7,
+      "ambiguous": 79,
+      "physics_fail": 0
+    },
+    "MTNG": {
+      "attempted": 209,
+      "physics_pass": 209,
+      "gold": 19,
+      "ambiguous": 69,
+      "physics_fail": 0
+    },
+    "NOMU": {
+      "attempted": 213,
+      "physics_pass": 213,
+      "gold": 11,
+      "ambiguous": 100,
+      "physics_fail": 0
+    },
+    "SINA": {
+      "attempted": 147,
+      "physics_pass": 147,
+      "gold": 12,
+      "ambiguous": 51,
+      "physics_fail": 0
+    },
+    "TL01": {
+      "attempted": 35,
+      "physics_pass": 35,
+      "gold": 0,
+      "ambiguous": 18,
+      "physics_fail": 0
+    },
+    "BAOP": {
+      "attempted": 142,
+      "physics_pass": 142,
+      "gold": 6,
+      "ambiguous": 66,
+      "physics_fail": 0
+    },
+    "TL06": {
+      "attempted": 155,
+      "physics_pass": 155,
+      "gold": 2,
+      "ambiguous": 73,
+      "physics_fail": 0
+    },
+    "TL1B": {
+      "attempted": 165,
+      "physics_pass": 165,
+      "gold": 5,
+      "ambiguous": 73,
+      "physics_fail": 0
+    },
+    "PPLA": {
+      "attempted": 58,
+      "physics_pass": 58,
+      "gold": 0,
+      "ambiguous": 17,
+      "physics_fail": 0
+    },
+    "TL07": {
+      "attempted": 143,
+      "physics_pass": 143,
+      "gold": 1,
+      "ambiguous": 65,
+      "physics_fail": 0
+    },
+    "TL08": {
+      "attempted": 115,
+      "physics_pass": 115,
+      "gold": 0,
+      "ambiguous": 38,
+      "physics_fail": 0
+    },
+    "GREG": {
+      "attempted": 48,
+      "physics_pass": 48,
+      "gold": 0,
+      "ambiguous": 17,
+      "physics_fail": 0
+    },
+    "LMBR": {
+      "attempted": 20,
+      "physics_pass": 20,
+      "gold": 0,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "JSLT": {
+      "attempted": 120,
+      "physics_pass": 120,
+      "gold": 9,
+      "ambiguous": 44,
+      "physics_fail": 0
+    },
+    "UBTU": {
+      "attempted": 79,
+      "physics_pass": 79,
+      "gold": 2,
+      "ambiguous": 47,
+      "physics_fail": 0
+    },
+    "PRKB": {
+      "attempted": 87,
+      "physics_pass": 87,
+      "gold": 11,
+      "ambiguous": 58,
+      "physics_fail": 0
+    },
+    "BURI": {
+      "attempted": 161,
+      "physics_pass": 161,
+      "gold": 29,
+      "ambiguous": 80,
+      "physics_fail": 0
+    },
+    "NGNG": {
+      "attempted": 72,
+      "physics_pass": 72,
+      "gold": 6,
+      "ambiguous": 38,
+      "physics_fail": 0
+    },
+    "PPNG": {
+      "attempted": 80,
+      "physics_pass": 80,
+      "gold": 9,
+      "ambiguous": 41,
+      "physics_fail": 0
+    },
+    "ATTB": {
+      "attempted": 158,
+      "physics_pass": 158,
+      "gold": 6,
+      "ambiguous": 82,
+      "physics_fail": 0
+    },
+    "PSKI": {
+      "attempted": 71,
+      "physics_pass": 71,
+      "gold": 4,
+      "ambiguous": 33,
+      "physics_fail": 0
+    },
+    "BSAT": {
+      "attempted": 123,
+      "physics_pass": 123,
+      "gold": 20,
+      "ambiguous": 65,
+      "physics_fail": 0
+    },
+    "BTPP": {
+      "attempted": 93,
+      "physics_pass": 93,
+      "gold": 6,
+      "ambiguous": 46,
+      "physics_fail": 0
+    },
+    "DPBR": {
+      "attempted": 125,
+      "physics_pass": 125,
+      "gold": 3,
+      "ambiguous": 76,
+      "physics_fail": 0
+    },
+    "LAIS": {
+      "attempted": 82,
+      "physics_pass": 82,
+      "gold": 3,
+      "ambiguous": 53,
+      "physics_fail": 0
+    },
+    "LUNG": {
+      "attempted": 121,
+      "physics_pass": 121,
+      "gold": 14,
+      "ambiguous": 67,
+      "physics_fail": 0
+    },
+    "MAKA": {
+      "attempted": 98,
+      "physics_pass": 98,
+      "gold": 22,
+      "ambiguous": 53,
+      "physics_fail": 0
+    },
+    "MLKP": {
+      "attempted": 65,
+      "physics_pass": 65,
+      "gold": 7,
+      "ambiguous": 44,
+      "physics_fail": 0
+    },
+    "SLBU": {
+      "attempted": 104,
+      "physics_pass": 104,
+      "gold": 18,
+      "ambiguous": 65,
+      "physics_fail": 0
+    },
+    "SWLT": {
+      "attempted": 86,
+      "physics_pass": 86,
+      "gold": 7,
+      "ambiguous": 48,
+      "physics_fail": 0
+    },
+    "LIKU": {
+      "attempted": 101,
+      "physics_pass": 101,
+      "gold": 6,
+      "ambiguous": 59,
+      "physics_fail": 0
+    },
+    "PKNN": {
+      "attempted": 112,
+      "physics_pass": 112,
+      "gold": 3,
+      "ambiguous": 67,
+      "physics_fail": 0
+    },
+    "SMYA": {
+      "attempted": 53,
+      "physics_pass": 53,
+      "gold": 15,
+      "ambiguous": 29,
+      "physics_fail": 0
+    },
+    "MLKN": {
+      "attempted": 3,
+      "physics_pass": 3,
+      "gold": 0,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "DSAO": {
+      "attempted": 68,
+      "physics_pass": 68,
+      "gold": 7,
+      "ambiguous": 47,
+      "physics_fail": 0
+    },
+    "SOBS": {
+      "attempted": 3,
+      "physics_pass": 3,
+      "gold": 0,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "TIKU": {
+      "attempted": 46,
+      "physics_pass": 46,
+      "gold": 2,
+      "ambiguous": 10,
+      "physics_fail": 0
+    },
+    "PDRK": {
+      "attempted": 78,
+      "physics_pass": 78,
+      "gold": 0,
+      "ambiguous": 43,
+      "physics_fail": 0
+    },
+    "RTMD": {
+      "attempted": 2,
+      "physics_pass": 2,
+      "gold": 0,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "Y20S": {
+      "attempted": 60,
+      "physics_pass": 60,
+      "gold": 2,
+      "ambiguous": 18,
+      "physics_fail": 0
+    },
+    "Y10S": {
+      "attempted": 50,
+      "physics_pass": 50,
+      "gold": 2,
+      "ambiguous": 18,
+      "physics_fail": 0
+    },
+    "Y40S": {
+      "attempted": 54,
+      "physics_pass": 54,
+      "gold": 0,
+      "ambiguous": 27,
+      "physics_fail": 0
+    },
+    "Z40S": {
+      "attempted": 47,
+      "physics_pass": 47,
+      "gold": 0,
+      "ambiguous": 17,
+      "physics_fail": 0
+    },
+    "Z20S": {
+      "attempted": 58,
+      "physics_pass": 58,
+      "gold": 1,
+      "ambiguous": 22,
+      "physics_fail": 0
+    },
+    "SOBN": {
+      "attempted": 36,
+      "physics_pass": 36,
+      "gold": 3,
+      "ambiguous": 11,
+      "physics_fail": 0
+    },
+    "Y60S": {
+      "attempted": 32,
+      "physics_pass": 32,
+      "gold": 5,
+      "ambiguous": 13,
+      "physics_fail": 0
+    },
+    "F03S": {
+      "attempted": 34,
+      "physics_pass": 34,
+      "gold": 1,
+      "ambiguous": 7,
+      "physics_fail": 0
+    },
+    "MLKR": {
+      "attempted": 42,
+      "physics_pass": 42,
+      "gold": 4,
+      "ambiguous": 25,
+      "physics_fail": 0
+    },
+    "Z35S": {
+      "attempted": 65,
+      "physics_pass": 65,
+      "gold": 1,
+      "ambiguous": 17,
+      "physics_fail": 0
+    },
+    "C20S": {
+      "attempted": 43,
+      "physics_pass": 43,
+      "gold": 0,
+      "ambiguous": 10,
+      "physics_fail": 0
+    },
+    "C10S": {
+      "attempted": 38,
+      "physics_pass": 38,
+      "gold": 0,
+      "ambiguous": 8,
+      "physics_fail": 0
+    },
+    "S06S": {
+      "attempted": 24,
+      "physics_pass": 24,
+      "gold": 1,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "S08S": {
+      "attempted": 32,
+      "physics_pass": 32,
+      "gold": 4,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "S10S": {
+      "attempted": 18,
+      "physics_pass": 18,
+      "gold": 0,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "S20S": {
+      "attempted": 31,
+      "physics_pass": 31,
+      "gold": 1,
+      "ambiguous": 4,
+      "physics_fail": 0
+    },
+    "Z05S": {
+      "attempted": 10,
+      "physics_pass": 10,
+      "gold": 0,
+      "ambiguous": 4,
+      "physics_fail": 0
+    },
+    "A10S": {
+      "attempted": 22,
+      "physics_pass": 22,
+      "gold": 1,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "A30S": {
+      "attempted": 47,
+      "physics_pass": 47,
+      "gold": 2,
+      "ambiguous": 11,
+      "physics_fail": 0
+    },
+    "B10S": {
+      "attempted": 19,
+      "physics_pass": 19,
+      "gold": 0,
+      "ambiguous": 9,
+      "physics_fail": 0
+    },
+    "B20S": {
+      "attempted": 2,
+      "physics_pass": 2,
+      "gold": 0,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "B30S": {
+      "attempted": 59,
+      "physics_pass": 59,
+      "gold": 5,
+      "ambiguous": 20,
+      "physics_fail": 0
+    },
+    "B50B": {
+      "attempted": 69,
+      "physics_pass": 69,
+      "gold": 4,
+      "ambiguous": 22,
+      "physics_fail": 0
+    },
+    "C45B": {
+      "attempted": 51,
+      "physics_pass": 51,
+      "gold": 2,
+      "ambiguous": 9,
+      "physics_fail": 0
+    },
+    "C60S": {
+      "attempted": 38,
+      "physics_pass": 38,
+      "gold": 0,
+      "ambiguous": 14,
+      "physics_fail": 0
+    },
+    "F70S": {
+      "attempted": 67,
+      "physics_pass": 67,
+      "gold": 4,
+      "ambiguous": 15,
+      "physics_fail": 0
+    },
+    "L10S": {
+      "attempted": 7,
+      "physics_pass": 7,
+      "gold": 0,
+      "ambiguous": 0,
+      "physics_fail": 0
+    },
+    "L40S": {
+      "attempted": 49,
+      "physics_pass": 49,
+      "gold": 6,
+      "ambiguous": 11,
+      "physics_fail": 0
+    },
+    "N20S": {
+      "attempted": 73,
+      "physics_pass": 73,
+      "gold": 12,
+      "ambiguous": 11,
+      "physics_fail": 0
+    },
+    "N50S": {
+      "attempted": 60,
+      "physics_pass": 60,
+      "gold": 5,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "X10S": {
+      "attempted": 60,
+      "physics_pass": 60,
+      "gold": 10,
+      "ambiguous": 33,
+      "physics_fail": 0
+    },
+    "X40S": {
+      "attempted": 12,
+      "physics_pass": 12,
+      "gold": 3,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "L60S": {
+      "attempted": 57,
+      "physics_pass": 57,
+      "gold": 3,
+      "ambiguous": 14,
+      "physics_fail": 0
+    },
+    "N10S": {
+      "attempted": 33,
+      "physics_pass": 33,
+      "gold": 1,
+      "ambiguous": 11,
+      "physics_fail": 0
+    },
+    "N40S": {
+      "attempted": 50,
+      "physics_pass": 50,
+      "gold": 8,
+      "ambiguous": 10,
+      "physics_fail": 0
+    },
+    "Y30S": {
+      "attempted": 19,
+      "physics_pass": 19,
+      "gold": 0,
+      "ambiguous": 9,
+      "physics_fail": 0
+    },
+    "X20S": {
+      "attempted": 72,
+      "physics_pass": 72,
+      "gold": 4,
+      "ambiguous": 55,
+      "physics_fail": 0
+    },
+    "B40S": {
+      "attempted": 12,
+      "physics_pass": 12,
+      "gold": 1,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "S40S": {
+      "attempted": 27,
+      "physics_pass": 27,
+      "gold": 1,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "L30S": {
+      "attempted": 15,
+      "physics_pass": 15,
+      "gold": 1,
+      "ambiguous": 7,
+      "physics_fail": 0
+    },
+    "S30S": {
+      "attempted": 29,
+      "physics_pass": 29,
+      "gold": 1,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "A20S": {
+      "attempted": 42,
+      "physics_pass": 42,
+      "gold": 3,
+      "ambiguous": 10,
+      "physics_fail": 0
+    },
+    "A40S": {
+      "attempted": 38,
+      "physics_pass": 38,
+      "gold": 1,
+      "ambiguous": 13,
+      "physics_fail": 0
+    },
+    "A50S": {
+      "attempted": 34,
+      "physics_pass": 34,
+      "gold": 1,
+      "ambiguous": 8,
+      "physics_fail": 0
+    },
+    "C30S": {
+      "attempted": 16,
+      "physics_pass": 16,
+      "gold": 2,
+      "ambiguous": 7,
+      "physics_fail": 0
+    },
+    "F50S": {
+      "attempted": 33,
+      "physics_pass": 33,
+      "gold": 4,
+      "ambiguous": 12,
+      "physics_fail": 0
+    },
+    "S50B": {
+      "attempted": 9,
+      "physics_pass": 9,
+      "gold": 0,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "N30S": {
+      "attempted": 6,
+      "physics_pass": 6,
+      "gold": 0,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "SDRM": {
+      "attempted": 28,
+      "physics_pass": 28,
+      "gold": 2,
+      "ambiguous": 12,
+      "physics_fail": 0
+    },
+    "F05S": {
+      "attempted": 13,
+      "physics_pass": 13,
+      "gold": 1,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "N60B": {
+      "attempted": 42,
+      "physics_pass": 42,
+      "gold": 2,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "B15B": {
+      "attempted": 34,
+      "physics_pass": 34,
+      "gold": 2,
+      "ambiguous": 10,
+      "physics_fail": 0
+    },
+    "A60B": {
+      "attempted": 28,
+      "physics_pass": 28,
+      "gold": 1,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "S04S": {
+      "attempted": 14,
+      "physics_pass": 14,
+      "gold": 2,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "N30R": {
+      "attempted": 5,
+      "physics_pass": 5,
+      "gold": 0,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "A20R": {
+      "attempted": 14,
+      "physics_pass": 14,
+      "gold": 1,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "B10R": {
+      "attempted": 22,
+      "physics_pass": 22,
+      "gold": 3,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "B40R": {
+      "attempted": 3,
+      "physics_pass": 3,
+      "gold": 1,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "F03R": {
+      "attempted": 16,
+      "physics_pass": 16,
+      "gold": 2,
+      "ambiguous": 4,
+      "physics_fail": 0
+    },
+    "F05R": {
+      "attempted": 18,
+      "physics_pass": 18,
+      "gold": 0,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "L30R": {
+      "attempted": 20,
+      "physics_pass": 20,
+      "gold": 3,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "S04R": {
+      "attempted": 17,
+      "physics_pass": 17,
+      "gold": 2,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "S10R": {
+      "attempted": 13,
+      "physics_pass": 13,
+      "gold": 0,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "S30R": {
+      "attempted": 20,
+      "physics_pass": 20,
+      "gold": 0,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "S40R": {
+      "attempted": 11,
+      "physics_pass": 11,
+      "gold": 2,
+      "ambiguous": 1,
+      "physics_fail": 0
+    },
+    "A40R": {
+      "attempted": 14,
+      "physics_pass": 14,
+      "gold": 2,
+      "ambiguous": 4,
+      "physics_fail": 0
+    },
+    "F50R": {
+      "attempted": 18,
+      "physics_pass": 18,
+      "gold": 3,
+      "ambiguous": 7,
+      "physics_fail": 0
+    },
+    "X30B": {
+      "attempted": 26,
+      "physics_pass": 26,
+      "gold": 5,
+      "ambiguous": 12,
+      "physics_fail": 0
+    },
+    "NGNS": {
+      "attempted": 18,
+      "physics_pass": 18,
+      "gold": 0,
+      "ambiguous": 5,
+      "physics_fail": 0
+    },
+    "C20R": {
+      "attempted": 22,
+      "physics_pass": 22,
+      "gold": 0,
+      "ambiguous": 6,
+      "physics_fail": 0
+    },
+    "S08R": {
+      "attempted": 14,
+      "physics_pass": 14,
+      "gold": 2,
+      "ambiguous": 2,
+      "physics_fail": 0
+    },
+    "SWLR": {
+      "attempted": 7,
+      "physics_pass": 7,
+      "gold": 2,
+      "ambiguous": 3,
+      "physics_fail": 0
+    },
+    "UBTB": {
+      "attempted": 8,
+      "physics_pass": 8,
+      "gold": 2,
+      "ambiguous": 3,
+      "physics_fail": 0
+    }
+  },
+  "by_magnitude": {
+    "<4.5": {
+      "attempted": 4600,
+      "physics_pass": 4600,
+      "gold": 323,
+      "ambiguous": 1679,
+      "physics_fail": 0
+    },
+    "4.5-5.0": {
+      "attempted": 2638,
+      "physics_pass": 2638,
+      "gold": 172,
+      "ambiguous": 1024,
+      "physics_fail": 0
+    },
+    "5.0-5.5": {
+      "attempted": 1255,
+      "physics_pass": 1255,
+      "gold": 85,
+      "ambiguous": 593,
+      "physics_fail": 0
+    },
+    ">=5.5": {
+      "attempted": 527,
+      "physics_pass": 527,
+      "gold": 11,
+      "ambiguous": 286,
+      "physics_fail": 0
+    }
+  },
+  "by_depth": {
+    "30-70 km": {
+      "attempted": 3913,
+      "physics_pass": 3913,
+      "gold": 281,
+      "ambiguous": 1547,
+      "physics_fail": 0
+    },
+    "70-150 km": {
+      "attempted": 1011,
+      "physics_pass": 1011,
+      "gold": 107,
+      "ambiguous": 404,
+      "physics_fail": 0
+    },
+    ">=150 km": {
+      "attempted": 1432,
+      "physics_pass": 1432,
+      "gold": 64,
+      "ambiguous": 454,
+      "physics_fail": 0
+    },
+    "<30 km": {
+      "attempted": 2664,
+      "physics_pass": 2664,
+      "gold": 139,
+      "ambiguous": 1177,
+      "physics_fail": 0
+    }
+  },
+  "by_distance": {
+    "1.5-1.8 deg": {
+      "attempted": 4877,
+      "physics_pass": 4877,
+      "gold": 56,
+      "ambiguous": 921,
+      "physics_fail": 0
+    },
+    "1.0-1.5 deg": {
+      "attempted": 1958,
+      "physics_pass": 1958,
+      "gold": 156,
+      "ambiguous": 1416,
+      "physics_fail": 0
+    },
+    "0.5-1.0 deg": {
+      "attempted": 1603,
+      "physics_pass": 1603,
+      "gold": 233,
+      "ambiguous": 991,
+      "physics_fail": 0
+    },
+    "<0.5 deg": {
+      "attempted": 582,
+      "physics_pass": 582,
+      "gold": 146,
+      "ambiguous": 254,
+      "physics_fail": 0
+    }
+  }
+}

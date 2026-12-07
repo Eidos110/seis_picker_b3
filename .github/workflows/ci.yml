@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install test dependencies
+        # M0–M3 fast unit tests. Full model/dataset deps (seisbench, obspy
+        # clients, streamlit, ...) are installed only in workflows that run
+        # extraction/training. The M3 target/augmentation tests need CPU torch.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pyyaml numpy obspy h5py scipy
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -q
