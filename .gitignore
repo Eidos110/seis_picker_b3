@@ -10,13 +10,13 @@ dist/
 .ruff_cache/
 
 # Data & local caches (regenerable; see docs/WEIGHTS.md for provenance)
-data/
-cache/
-tools/
+/data/
+/cache/
+/tools/
 # B3 checkpoints and the exported private ONNX are training results; keep them
 # out of the public repo. The HF Space downloads the ONNX from a private repo.
-checkpoints/
-artifacts/
+/checkpoints/
+/artifacts/
 # Old invalid runs and the invalidated reports stay local (not published).
 results/M3/exp1/
 results/M3/exp2/
